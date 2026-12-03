@@ -19,3 +19,6 @@ Trust boundaries: PLCs are only read; plugins see the site model, not each other
 
 ## Site model store
 `src/core/siteModelStore.js`: folder `current.json`, `revisions/rev-NNNN.json` (never edited), `audit.log` (JSONL). Every save is validated by the vendored `siteModel.js` / `screen.js` (copies from industrial-contracts, pinned in `src/contracts/PINS.json`), checks the given screens still fit, is written atomically, and is a new revision. Rollback = a new revision with old content. See ADR-003.
+
+## Config API
+`src/core/configApi.js`: JSON over HTTP on 127.0.0.1. Reads open; writes need `Authorization: Bearer <token>`, and without a configured token the instance is read-only. The token comes from the environment, never from a file in the repo.
