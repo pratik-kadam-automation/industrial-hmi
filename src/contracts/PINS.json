@@ -1,0 +1,11 @@
+{
+  "source": "https://github.com/pratik-kadam-automation/industrial-contracts",
+  "commit": "91a881d",
+  "note": "UNCHANGED copies. Change them in industrial-contracts, re-copy, update these pins. A test fails when a copy was edited here.",
+  "files": {
+    "src/contracts/siteModel.js": "2bc87e873254d1c0130dc12cffa21a3406a78ea9739113f3e525951cef864a6f",
+    "src/contracts/screen.js": "e81d49e0ed9262533988ee5a51d1d1384db36b5263834605b1afd12886df0354",
+    "test/fixtures/site-model.json": "a7de11f3478f6590d88bc3c4d08a3b9977750a2e6db5dafe49a1b81bbd296e66",
+    "test/fixtures/screen.json": "72ac7a9f1927b3d0444cfba32bcd73b0ce31a97863294a3a50ab89c703c3f8d8"
+  }
+}

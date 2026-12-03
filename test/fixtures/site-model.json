@@ -1,0 +1,142 @@
+{
+  "schema": "site-model/1",
+  "revision": 3,
+  "updated_at": "2026-11-20T08:00:00Z",
+  "updated_by": "engineer",
+  "read_only": true,
+  "site": {
+    "client": "acme",
+    "deployment_id": "DP_ACME_001",
+    "name": "Acme Works"
+  },
+  "assets": [
+    {
+      "id": "site-acme",
+      "level": "site",
+      "name": "Acme Works",
+      "parent": null
+    },
+    {
+      "id": "area-casting",
+      "level": "area",
+      "name": "Casting",
+      "parent": "site-acme"
+    },
+    {
+      "id": "line-1",
+      "level": "line",
+      "name": "Line 1",
+      "parent": "area-casting"
+    },
+    {
+      "id": "asset-ccm-1",
+      "level": "machine",
+      "name": "CCM strand 1",
+      "parent": "line-1"
+    }
+  ],
+  "devices": [
+    {
+      "id": "plc1",
+      "protocol": "mc",
+      "host": "192.0.2.10",
+      "port": 5006,
+      "model": "FX5U",
+      "plc_type": "FX5U_TCP",
+      "gateway_id": "GW_ACME_001_000001",
+      "prefix": "S1_",
+      "enabled": true,
+      "credentials_ref": null
+    }
+  ],
+  "machines": [
+    {
+      "machine_id": "MC_CCM_001",
+      "name": "CCM strand 1",
+      "type": "Continuous casting machine (CCM)",
+      "asset": "asset-ccm-1",
+      "device": "plc1",
+      "tags": [
+        {
+          "name": "Casting_Speed",
+          "address": "D100",
+          "datatype": "float32",
+          "byte_order": "CDAB",
+          "role": "measurement",
+          "type": "instantaneous",
+          "unit": "m/min",
+          "scale": 1,
+          "offset": 0,
+          "min": 0,
+          "max": 6,
+          "deadband_pct": 2,
+          "meaning": "Casting speed",
+          "confidence": "confirmed",
+          "origin": {
+            "kind": "commissioning-pack",
+            "ref": "commissioning-pack/1 2026-11-06T09:30:00Z",
+            "confirmed_points": 4
+          }
+        },
+        {
+          "name": "Mould_Level",
+          "address": "D102",
+          "datatype": "int16",
+          "role": "measurement",
+          "type": "instantaneous",
+          "unit": "mm",
+          "scale": 0.1,
+          "offset": 0,
+          "min": -50,
+          "max": 50,
+          "meaning": "Mould level",
+          "confidence": "probable",
+          "origin": {
+            "kind": "commissioning-pack",
+            "ref": "commissioning-pack/1 2026-11-06T09:30:00Z",
+            "confirmed_points": 2
+          }
+        },
+        {
+          "name": "Billet_Count",
+          "address": "D200",
+          "datatype": "uint16",
+          "role": "counter",
+          "type": "delta",
+          "unit": "pcs",
+          "scale": 1,
+          "rollover": 65536,
+          "meaning": "Billet / cut counter",
+          "confidence": "unverified",
+          "origin": {
+            "kind": "commissioning-pack",
+            "ref": "commissioning-pack/1 2026-11-06T09:30:00Z",
+            "confirmed_points": 2
+          }
+        },
+        {
+          "name": "Run_State",
+          "address": "M0",
+          "datatype": "bool",
+          "role": "state",
+          "type": "boolean",
+          "meaning": "Machine running",
+          "confidence": "probable",
+          "origin": {
+            "kind": "manual",
+            "ref": "added by the engineer on site"
+          }
+        }
+      ]
+    }
+  ],
+  "oee": [
+    {
+      "machine_id": "MC_CCM_001",
+      "run_state_tag": "Run_State",
+      "good_count_tag": "Billet_Count",
+      "reject_count_tag": null,
+      "ideal_cycle_s": 45
+    }
+  ]
+}

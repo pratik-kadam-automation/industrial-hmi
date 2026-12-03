@@ -1,6 +1,6 @@
 # Architecture (one page)
 
-    src/core/        site model store, versioning, audit log, roles, licence check, plugin loader   (to build)
+    src/core/        site model store (built: siteModelStore.js), audit log, roles, licence check, plugin loader   (rest to build)
     src/runtime/     collects through driver plugins, local storage, live values; works offline     (to build)
     src/config-ui/   the engineer's pages: devices, tags, assets, OEE mapping                      (to build)
     src/hmi-ui/      drag-and-drop editor + viewer; a screen is JSON                               (to build)
@@ -16,3 +16,6 @@ Data flow: protocol -> driver plugin -> runtime (local store) -> screens and exp
 Delivery modes: **on-prem box** (offline), **central** (send to our server by MQTT/HTTP), **integrator** (the client keeps its own SCADA; we hand over tag lists and standard payloads).
 
 Trust boundaries: PLCs are only read; plugins see the site model, not each other; the AI sees only redacted, approved text; secrets live outside the site model.
+
+## Site model store
+`src/core/siteModelStore.js`: folder `current.json`, `revisions/rev-NNNN.json` (never edited), `audit.log` (JSONL). Every save is validated by the vendored `siteModel.js` / `screen.js` (copies from industrial-contracts, pinned in `src/contracts/PINS.json`), checks the given screens still fit, is written atomically, and is a new revision. Rollback = a new revision with old content. See ADR-003.
