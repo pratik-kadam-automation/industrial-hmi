@@ -1,0 +1,19 @@
+# screenshots and videos stay on the owner's PC (large; they may show client data)
+media/*
+!media/README.md
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.png
+*.jpg
+*.jpeg
+*.gif
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sqlite
+*.db
