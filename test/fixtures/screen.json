@@ -1,0 +1,163 @@
+{
+  "schema": "screen/1",
+  "screen_id": "ccm-overview",
+  "name": "CCM strand 1 overview",
+  "revision": 2,
+  "site_model_revision": 3,
+  "updated_at": "2026-11-20T08:30:00Z",
+  "updated_by": "engineer",
+  "read_only": true,
+  "template": {
+    "id": "machine-overview",
+    "version": "1.0.0"
+  },
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "grid": 20
+  },
+  "widgets": [
+    {
+      "id": "title",
+      "kind": "label",
+      "x": 20,
+      "y": 20,
+      "w": 600,
+      "h": 40,
+      "options": {
+        "text": "CCM strand 1",
+        "size": "l"
+      }
+    },
+    {
+      "id": "run",
+      "kind": "state_light",
+      "x": 20,
+      "y": 80,
+      "w": 200,
+      "h": 60,
+      "bind": {
+        "machine_id": "MC_CCM_001",
+        "tag": "Run_State"
+      },
+      "options": {
+        "states": [
+          {
+            "value": 1,
+            "text": "Running",
+            "colour": "ok"
+          },
+          {
+            "value": 0,
+            "text": "Stopped",
+            "colour": "off"
+          }
+        ]
+      }
+    },
+    {
+      "id": "speed",
+      "kind": "gauge",
+      "x": 240,
+      "y": 80,
+      "w": 300,
+      "h": 260,
+      "bind": {
+        "machine_id": "MC_CCM_001",
+        "tag": "Casting_Speed"
+      },
+      "options": {
+        "min": 0,
+        "max": 6,
+        "decimals": 2,
+        "bands": [
+          {
+            "from": 0,
+            "to": 0.8,
+            "colour": "warn"
+          },
+          {
+            "from": 0.8,
+            "to": 5,
+            "colour": "ok"
+          },
+          {
+            "from": 5,
+            "to": 6,
+            "colour": "fail"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mould",
+      "kind": "value",
+      "x": 560,
+      "y": 80,
+      "w": 200,
+      "h": 100,
+      "bind": {
+        "machine_id": "MC_CCM_001",
+        "tag": "Mould_Level"
+      },
+      "options": {
+        "decimals": 1
+      }
+    },
+    {
+      "id": "billets",
+      "kind": "value",
+      "x": 560,
+      "y": 200,
+      "w": 200,
+      "h": 100,
+      "bind": {
+        "machine_id": "MC_CCM_001",
+        "tag": "Billet_Count"
+      },
+      "options": {
+        "decimals": 0
+      }
+    },
+    {
+      "id": "oee",
+      "kind": "oee_tile",
+      "x": 780,
+      "y": 80,
+      "w": 300,
+      "h": 220,
+      "bind": {
+        "machine_id": "MC_CCM_001"
+      },
+      "options": {
+        "show": [
+          "availability",
+          "performance",
+          "quality",
+          "oee"
+        ]
+      }
+    },
+    {
+      "id": "trend",
+      "kind": "trend",
+      "x": 20,
+      "y": 360,
+      "w": 1060,
+      "h": 320,
+      "series": [
+        {
+          "machine_id": "MC_CCM_001",
+          "tag": "Casting_Speed"
+        },
+        {
+          "machine_id": "MC_CCM_001",
+          "tag": "Mould_Level"
+        }
+      ],
+      "options": {
+        "window_s": 3600
+      }
+    }
+  ]
+}

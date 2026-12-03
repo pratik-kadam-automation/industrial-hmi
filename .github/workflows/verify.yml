@@ -1,5 +1,9 @@
 name: verify
-on: [push, pull_request]
+# Runs on pull requests and release tags only (not every push) to save Actions minutes: see docs/RELEASING.md
+on:
+  pull_request:
+  push:
+    tags: ['v*']
 jobs:
   verify:
     runs-on: ubuntu-latest

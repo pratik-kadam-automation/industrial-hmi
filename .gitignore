@@ -17,3 +17,5 @@ node_modules/
 *.key
 *.sqlite
 *.db
+# local data of a running instance (site model store, buffers)
+data/
