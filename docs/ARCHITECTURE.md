@@ -22,3 +22,6 @@ Trust boundaries: PLCs are only read; plugins see the site model, not each other
 
 ## Config API
 `src/core/configApi.js`: JSON over HTTP on 127.0.0.1. Reads open; writes need `Authorization: Bearer <token>`, and without a configured token the instance is read-only. The token comes from the environment, never from a file in the repo.
+
+## Runtime
+`src/runtime/runtime.js` polls the enabled devices of the current site model through driver plugins and keeps live values (value, raw, quality, time, error). Driver shape (plugin-api/1): `createDriver(device)` returning `connect()`, `read(tags)`, `close()`; no write method may exist (read-only guard test). Values are in memory only for now.

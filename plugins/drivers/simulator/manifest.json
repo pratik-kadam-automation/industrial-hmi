@@ -1,0 +1,1 @@
+{ "name": "simulator", "version": "0.1.0", "kind": "driver", "api": "plugin-api/1", "readOnly": true, "main": "index.js" }
